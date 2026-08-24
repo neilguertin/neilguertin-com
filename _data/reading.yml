@@ -1,5 +1,76 @@
 - year: 2026
   books:
+    - title: The Word for World is Forest
+      author: Ursula K. Le Guin
+      pages: 176
+      rating: 4
+    - title: Several People Are Typing
+      author: Calvin Kasulke
+      pages: 244
+      rating: 5
+    - title: Carl's Doomsday Scenario
+      author: Matt Dinniman
+      pages: 366
+      rating: 5
+    - title: Hiver Nucléaire 2
+      author: Caroline Breault
+      pages: 83
+      rating: 3
+    - title: Hiver Nucléaire
+      author: Caroline Breault
+      pages: 76
+      rating: 3
+    - title: The Lord of the Rings Book V
+      author: J. R. R. Tolkien
+      pages: 154
+      rating: 3
+      imgsrc: J. R. R. Tolkien - The Return of the King.jpg
+    - title: This Story Might Save Your Life
+      author: Tiffany Crum
+      pages: 347
+      rating: 5
+    - title: Emma
+      author: Jane Austen read by Mary Jane Wells
+      pages: 526
+      rating: 1
+    - title: Dungeon Crawler Carl
+      author: Matt Dinniman
+      pages: 437
+      rating: 5
+    - title: The Murder on the Links
+      author: Agatha Christie
+      pages: 231.2
+      rating: 4
+    - title: Down and Out in the Magic Kingdom
+      author: Cory Doctorow
+      pages: 160.4
+      rating: 4
+    - title: A Shadow Full of Stars
+      author: Rob Cornell
+      pages: 311
+      rating: 2
+    - title: The Lord of the Rings Book IV
+      author: J. R. R. Tolkien
+      pages: 144
+      rating: 3
+      imgsrc: J. R. R. Tolkien - The Two Towers.jpg
+    - title: Envole-toi, Mikun
+      author: Moira-Uashteskun Bacon
+      pages: 84
+      rating: 3
+    - title: Too Like the Lightning
+      author: Ada Palmer
+      pages: 520
+      rating: 4
+    - title: The Lord of the Rings Book III
+      author: J. R. R. Tolkien
+      pages: 194
+      rating: 3
+      imgsrc: J. R. R. Tolkien - The Two Towers.jpg
+    - title: An Astronaut's Guide to Life on Earth
+      author: Chris Hadfield
+      pages: 297
+      rating: 3
     - title: Paul au parc
       author: Michel Rabagliati
       pages: 117
