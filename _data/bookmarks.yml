@@ -140,6 +140,24 @@
       year: 2026
       tags:
         - AI
+    - title: The Jqwik Anti-AI Affair
+      href: https://blog.johanneslink.net/2026/06/09/the-jqwik-anti-ai-affair/
+      year: 2026
+      tags:
+        - AI
+    - title: How building an HTML-first site doubled our users overnight
+      href: https://www.mohkohn.co.uk/writing/html-first/
+      year: 2026
+      tags:
+        - HTML
+    - title: The unreasonable effectiveness of simple HTML
+      href: https://shkspr.mobi/blog/2021/01/the-unreasonable-effectiveness-of-simple-html/
+      year: 2021
+      tags:
+        - HTML
+    - title: Understanding the bin, sbin, usr/bin , usr/sbin split
+      href: https://lists.busybox.net/pipermail/busybox/2010-December/074114.html
+      year: 2010
 
 - title: Bug Hunts
   bookmarks:
@@ -264,6 +282,14 @@
       year: 2026
       tags:
         - UX
+    - title: Creepy crawlies
+      href: https://people.kernel.org/monsieuricon/creepy-crawlies
+      year: 2026
+      tags:
+        - AI
+    - title: Modern Motherfucking Website
+      href: https://modernmotherfuckingwebsite.dreamstation.systems/
+      year: 2026
 
 
 - title: Humor
@@ -334,6 +360,19 @@
       year: 2026
       tags:
         - AI
+    - title: "Incident Report: CVE-2024-YIKES"
+      href: https://nesbitt.io/2026/02/03/incident-report-cve-2024-yikes.html
+      year: 2026
+      tags:
+        - Security
+    - title: Rubber Ducking Avian Intelligence
+      href: https://www.peppercarrot.com/extras/html/2026_Rubber-Ducking-Avian-Intelligence/
+      year: 2026
+      tags:
+        - AI
+
+
+
 
 - title: Cool Projects
   bookmarks:
@@ -453,6 +492,9 @@
     - title: (One) Good AI Is Here
       href: https://www.anildash.com/2026/04/28/one-good-ai-is-here/
       year: 2026
+    - title: How to Quickly Get to the Important Truth Inside Any Privacy Policy
+      href: https://themarkup.org/the-breakdown/2023/08/03/how-to-quickly-get-to-the-important-truth-inside-any-privacy-policy
+      year: 2023
 
 
 - title: Learning
