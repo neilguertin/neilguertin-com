@@ -1,5 +1,50 @@
 - year: 2026
   books:
+    - title: Lord of the Rings Book VI
+      author: J. R. R. Tolkien
+      pages: 139
+      rating: 3
+      imgsrc: J. R. R. Tolkien - The Return of the King.jpg
+    - title: The Escape Room
+      author: Megan Goldin
+      pages: 356
+      rating: 4
+    - title: Darker Things
+      author: Rob Cornell
+      pages: 312.8
+      rating: 3
+    - title: The Gate of the Feral Gods
+      author: Matt Dinniman
+      pages: 585
+      rating: 5
+    - title: The Thief
+      author: Megan Whalen Turner
+      pages: 280
+      rating: 4
+    - title: Hamlet
+      author: William Shakespeare
+      pages: 90.8
+      rating: 3
+    - title: The Dungeon Anarchist's Cookbook
+      author: Matt Dinniman
+      pages: 524
+      rating: 5
+    - title: Something Rotten
+      author: Jasper Fforde
+      pages: 381
+      rating: 3
+    - title: Termination Shock
+      author: Neal Stephenson
+      pages: 706
+      rating: 4
+    - title: Paul en appartement
+      author: Michel Rabagliati
+      pages: 104
+      rating: 3
+    - title: The Umpire Strikes Back
+      author: Ron Luciano & David Fisher read by James Fouhey
+      pages: 238.5
+      rating: 3
     - title: The Word for World is Forest
       author: Ursula K. Le Guin
       pages: 176
@@ -71,6 +116,10 @@
       author: Chris Hadfield
       pages: 297
       rating: 3
+    - title: Canada·Québec 1534–2023
+      author: Jacques Lacoursière, Jean Provencher & Denis Vaugeios
+      pages: 529
+      rating: 3
     - title: Paul au parc
       author: Michel Rabagliati
       pages: 117
@@ -89,7 +138,7 @@
       rating: 3
       imgsrc: J. R. R. Tolkien - The Fellowship of the Ring.jpg
     - title: Life After Cars
-      author: Sara Goodyear, Doug Gordon, and Aaron Naparstek
+      author: Sarah Goodyear, Doug Gordon, and Aaron Naparstek
       pages: 231
       rating: 3
     - title: One Summer in Little Penhaven
@@ -421,6 +470,10 @@
       author: Amal El-Mohtar and Max Gladstone
       pages: 198
       rating: 5
+    - title: The Athlete's Gut
+      author: Patrick Wilson
+      pages: 244
+      rating: 2
     - title: Good Omens
       author: Terry Pratchett & Neil Gaiman
       pages: 394
