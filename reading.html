@@ -11,23 +11,93 @@ permalink: /reading
     mogrify -resize x300 -quality 60 -colorspace srgb *.jpg
 -->
 <style>
-.book {
-    margin-top: 20px;
-    margin-bottom: 20px;
-}
-.book-cover {
+.realistic-book {
+    /* Copied with major modifications from standard ebooks realistic-ebook class
+     * Specifically, this supports covers of different sizes and aspect ratios
+     * and continuous spine width based on pages
+     */
+    --book-color: #000;
+    --aspect-ratio: calc(var(--cover-width) / var(--cover-height));
+    --rough-height: 12em;
+    --final-height: calc(var(--rough-height) / sqrt(var(--aspect-ratio)));
+    --final-width: calc(var(--aspect-ratio) * var(--final-height));
+    --spine-width: calc(1px * var(--num-pages) * 0.05 + 4px);
+
     display: inline-block;
+    position: static;
     vertical-align: top;
-    height: 150px;
-    width: 150px;
     text-align: center;
+    height: var(--final-height);
+    width: var(--final-height);
+
+    transform: skewY(-10deg) scale(.75);
+    box-sizing: border-box;
 }
-.book-cover img {
-    height: 150px;
+.realistic-book-cover img { /* cover */
+    position: absolute;
+    height: var(--final-height);
     width: auto;
-    max-height: 100%;
-    max-width: 100%;
+    aspect-ratio: var(--aspect-ratio);
+    top: 0px;
+    left: 2px;
+    z-index 1;
+
+    background: var(--book-color);
+    border: 3px solid var(--book-color);
+    border-left: none;
+    border-radius: 0 6px 6px 0;
+    box-sizing: border-box;
 }
+.realistic-book-cover::after{ /* back board */
+    position: absolute;
+    height: var(--final-height);
+    width: auto;
+    aspect-ratio: var(--aspect-ratio);
+    transform: translateY(calc(-1 * var(--spine-width)));
+    top: 0;
+    left: calc(-1 * var(--spine-width));
+    z-index: -3;
+
+    content: "";
+    background: var(--book-color);
+    border: 3px solid var(--book-color);
+    border-top-right-radius: 6px;
+    border-bottom-left-radius: 6px;
+    box-sizing: border-box;
+}
+.realistic-book::after{ /* spine */
+    position: absolute;
+    height: var(--final-height);
+    width: calc(var(--spine-width) + 2px);
+    transform: skewY(45deg);
+    transform-origin: right;
+    top: 2px;
+    left: calc(-1 * var(--spine-width));
+    z-index: 1;
+
+    content: "";
+    background-color: var(--book-color);
+    border: 3px solid var(--book-color);
+    border-bottom-right-radius: 3px;
+    border-bottom-left-radius: 3px;
+    box-sizing: border-box;
+}
+.realistic-book::before{ /* pages */
+    position: absolute;
+    height: calc(var(--final-width) - 9px);
+    width: var(--spine-width);
+    transform: rotate(-90deg) skewy(-45deg);
+    transform-origin: top;
+    top: calc(-0.5 * var(--spine-width) + 6px);
+    left: calc(-1 * var(--spine-width) + 6px);
+    z-index: -1;
+
+    content: "";
+    background: url("/assets/images/reading/pages-texture.svg") #fff;
+    border-left: 1px solid var(--book-color);
+    box-sizing: border-box;
+}
+
 .book-info {
     display: inline-block;
     vertical-align: top;
@@ -81,26 +151,40 @@ permalink: /reading
 {% for year in site.data.reading %}
 <hr>
 <h3>{{ year.year }}</h3>
+<table>
 {% for book in year.books %}
-<div class="book rating-{{ book.rating }}">
-<div class="book-cover">
     {% if book.imgsrc %}
         {% capture imgsrc %}{{ book.imgsrc }}{% endcapture %}
     {% else %}
         {% capture imgsrc %}{{ book.author }} - {{ book.title }}.jpg{% endcapture %}
     {% endif %}
-    <img src="{{site.baseurl}}/assets/images/reading/{{ imgsrc }}" alt="Cover for {{ book.title }}" onerror="this.onerror=null; this.original_src=this.src; this.src='{{site.baseurl}}/assets/images/reading/placeholder.png'">
-</div>
-<div class="book-info">
-<b>{{ book.title }}</b><br>
-<i>{{ book.author }}</i><br>
-{{ book.pages | floor }} pages<br>
-{% for i in (1..book.rating) %}★{% endfor %}{% for i in (book.rating..4) %}☆{% endfor %}
-{% if book.review %}<p>{{ book.review }}</p>{% endif %}
-<!--<br>{{ imgsrc }}-->
-</div>
-</div>
+    {% capture fullimgsrc %}/assets/images/reading/{{ imgsrc }}{% endcapture %}
+    {% capture width %}{% imagesize fullimgsrc:width %}{% endcapture %}
+    {% capture height %}{% imagesize fullimgsrc:height %}{% endcapture %}
+    {% assign aspect_ratio = width | times: 1.0 |  divided_by: height %}
+    <tr class="book rating-{{ book.rating }}" style="--num-pages: {{ book.pages }};">
+        <td>
+            <div class="realistic-book" style="--cover-width: {{ width }}; --cover-height: {{ height }};">
+                <div class="realistic-book-cover">
+                    <img
+                        src="{{site.baseurl}}/assets/images/reading/{{ imgsrc }}"
+                        alt="Cover for {{ book.title }}"
+                        onerror="this.onerror=null; this.original_src=this.src; this.src='{{site.baseurl}}/assets/images/reading/placeholder.png'; this.classList.remove('booksize-small','booksize-medium','booksize-large','booksize-xlarge'); this.classList.add('booksize-none');"
+                    >
+                </div>
+            </div>
+        </td>
+        <td>
+            <div class="book-info">
+                <b>{{ book.title }}</b><br>
+                <i>{{ book.author }}</i><br>
+                {% for i in (1..book.rating) %}★{% endfor %}{% for i in (book.rating..4) %}☆{% endfor %}
+                {% if book.review %}<p>{{ book.review }}</p>{% endif %}
+            </div>
+        </td>
+    </tr>
 {% endfor %}
+</table>
 {% endfor %}
 
 

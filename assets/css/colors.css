@@ -39,7 +39,8 @@
     --col_blue: var(--sol_blue);
     --col_violet: var(--sol_violet);
     */
-    --col_bg_main:      var(--pmq_bg);
+    /*--col_bg_main:      var(--pmq_bg);*/
+    --col_bg_main:      var(--pmq_bg_highlight);
     --col_bg_highlight: var(--pmq_bg_highlight);
     --col_content_dull: var(--pmq_text_dull);
     --col_content_main: var(--pmq_text);

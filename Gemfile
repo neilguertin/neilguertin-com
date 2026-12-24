@@ -17,6 +17,7 @@ group :jekyll_plugins do
   gem "jekyll-sitemap"
   gem "jekyll-redirect-from"
   gem "jekyll-seo-tag"
+  gem "jekyll-image-size"
 end
 
 # Windows and JRuby does not include zoneinfo files, so bundle the tzinfo-data gem
