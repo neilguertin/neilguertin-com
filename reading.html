@@ -69,11 +69,11 @@ permalink: /reading
 }
 .realistic-book::after{ /* spine */
     position: absolute;
-    height: var(--final-height);
+    height: calc(var(--final-height) + 2px);
     width: calc(var(--spine-width) + 2px);
     transform: skewY(45deg);
     transform-origin: right;
-    top: 2px;
+    top: 0px;
     left: calc(-1 * var(--spine-width));
     z-index: 1;
 
@@ -82,6 +82,7 @@ permalink: /reading
     border: 3px solid var(--book-color);
     border-bottom-right-radius: 3px;
     border-bottom-left-radius: 3px;
+    border-top-left-radius: 3px;
     box-sizing: border-box;
 }
 .realistic-book::before{ /* pages */
@@ -161,18 +162,18 @@ permalink: /reading
 <h3>{{ year.year }}</h3>
 <div class="book-flow">
 {% for book in year.books %}
-    {% if book.imgsrc %}
-        {% capture imgsrc %}{{ book.imgsrc }}{% endcapture %}
-    {% else %}
+    {% if book.imgsrc == 'default' %}
         {% capture imgsrc %}{{ book.author }} - {{ book.title }}.jpg{% endcapture %}
+    {% elsif book.imgsrc == 'none' %}
+        {% capture imgsrc %}placeholder.png{% endcapture %}
+    {% else %}
+        {% capture imgsrc %}{{ book.imgsrc }}{% endcapture %}
     {% endif %}
     {% capture fullimgsrc %}/assets/images/reading/{{ imgsrc }}{% endcapture %}
-    {% capture width %}{% imagesize fullimgsrc:width %}{% endcapture %}
-    {% capture height %}{% imagesize fullimgsrc:height %}{% endcapture %}
-    {% assign aspect_ratio = width | times: 1.0 |  divided_by: height %}
+    {% assign aspect_ratio = book.imgwidth | times: 1.0 |  divided_by: book.imgheight %}
     <div class="book rating-{{ book.rating }}" style="--num-pages: {{ book.pages }};">
         <div class="realistic-book-container">
-            <div class="realistic-book" style="--cover-width: {{ width }}; --cover-height: {{ height }};">
+            <div class="realistic-book" style="--cover-width: {{ book.imgwidth }}; --cover-height: {{ book.imgheight }};">
                 <div class="realistic-book-cover">
                     <img
                         src="{{site.baseurl}}/assets/images/reading/{{ imgsrc }}"

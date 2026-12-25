@@ -27,15 +27,33 @@ idxof () {
     echo $index
 }
 
-columns="$(idxof 'Title'),$(idxof 'Author'),$(idxof 'Status'),$(idxof 'Rating'),$(idxof 'Read Pages 2')"
+columns="$(idxof 'Title'),$(idxof 'Author'),$(idxof 'Status'),$(idxof 'Rating'),$(idxof 'Read Pages 2'),$(idxof 'Cover exception')"
 cut -d "|" -f$columns $newbookscsv | tail -n +2 | tac > cut.csv
 
-while IFS="|" read -r title author status pages rating
+while IFS="|" read -r title author status pages rating cover
 do
+    # Only finished books
     if [ "$status" != "Finished" ]; then continue; fi
+
+    # Get cover names
+    if [ -z "$cover" ]; then coverimg="$author - $title.jpg"; imgsrc='default';
+    elif [ "$cover" == 'none' ]; then coverimg='placeholder.png'; imgsrc='none';
+    else coverimg="$cover"; imgsrc="$cover"; fi
+    if [[ "$cover" == *":"* ]]; then cover="\"$cover\""; fi
+    coverimg="../assets/images/reading/$coverimg";
+    coverimg=$(echo $coverimg | sed "y/’/'/")
+
+    # Get cover size
+    imgwidth=$(identify -format "%w" "$coverimg");
+    imgheight=$(identify -format "%h" "$coverimg");
+
+    # Print
     if [[ "$title" == *":"* ]]; then title="\"$title\""; fi
     echo "    - title: $(echo $title | sed "y/’/'/")"
     echo "      author: $(echo $author | sed "y/’/'/")"
     echo "      pages: $pages"
     echo "      rating: $rating"
+    echo "      imgsrc: $(echo $imgsrc | sed "y/’/'/")"
+    echo "      imgwidth: $imgwidth"
+    echo "      imgheight: $imgheight"
 done < cut.csv
